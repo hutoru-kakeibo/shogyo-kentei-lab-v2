@@ -117,3 +117,14 @@ export function isBookable(
   if (dateKey < from || dateKey > to) return false;
   return slotsForDate(schedule, dateKey).includes(time);
 }
+
+const toMinutes = (time: string) => Number(time.slice(0, 2)) * 60 + Number(time.slice(3, 5));
+
+/** 1コマ（無料体験・授業）の枠の長さ（分） */
+export const SLOT_MINUTES = 60;
+
+/** 同じ日の2つの開始時刻（各 minutes 分）が重なるか（例: 18:00 と 18:30 は重なる） */
+export function slotsOverlap(a: string, b: string, minutes = SLOT_MINUTES): boolean {
+  if (!TIME_PATTERN.test(a) || !TIME_PATTERN.test(b)) return a === b;
+  return Math.abs(toMinutes(a) - toMinutes(b)) < minutes;
+}

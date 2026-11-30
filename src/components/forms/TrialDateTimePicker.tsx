@@ -8,6 +8,7 @@ import {
   bookableRange,
   fallbackTrialSchedule,
   slotsForDate,
+  slotsOverlap,
   type TrialSchedule,
 } from "@/lib/trial-schedule";
 
@@ -88,7 +89,7 @@ export function TrialDateTimePicker({
   // 埋まっていれば選び直してもらう（表示直後に他の人が予約していた場合の保険）
   useEffect(() => {
     if (!loaded || !date || !time) return;
-    if (loaded.taken[date]?.includes(time)) onTimeChange("");
+    if (loaded.taken[date]?.some((b) => slotsOverlap(b, time))) onTimeChange("");
     // eslint-disable-next-line react-hooks/exhaustive-deps -- 取得が終わったときだけ確認する
   }, [loaded]);
 
@@ -100,10 +101,10 @@ export function TrialDateTimePicker({
 
   const { schedule, taken, range } = loaded;
 
-  /** その日の、まだ予約が入っていない受講可能時間 */
+  /** その日の、まだ予約が入っていない受講可能時間（前後30分の重なりも除外） */
   const availableSlotsForDate = (key: string) => {
     const bookedTimes = taken[key] ?? [];
-    return slotsForDate(schedule, key).filter((slot) => !bookedTimes.includes(slot));
+    return slotsForDate(schedule, key).filter((slot) => !bookedTimes.some((b) => slotsOverlap(b, slot)));
   };
 
   const year = viewMonth.getFullYear();

@@ -3,7 +3,7 @@
 import { getSupabaseClient } from "@/lib/supabase";
 import { sendTrialMails } from "@/lib/emails";
 import { isValidTargetGrade, trialForm } from "@/lib/content";
-import { isBookable, type TrialSchedule } from "@/lib/trial-schedule";
+import { isBookable, slotsOverlap, type TrialSchedule } from "@/lib/trial-schedule";
 import { loadTrialSchedule } from "@/lib/trial-schedule-data";
 import { sanitizeVisitSource, type VisitSource } from "@/lib/visit-source";
 import { isValidTel, normalizeTel } from "@/lib/tel";
@@ -141,6 +141,12 @@ export async function submitTrialApplication(
   if (!supabase) {
     console.error("[trial] Supabase が未設定のため申し込みを保存できませんでした");
     return { ok: false, message: trialForm.errors.send };
+  }
+
+  // 30分刻み枠があるとき、前後30分で重なる予約（18:00 に対する 18:30 など）をサーバー側でも弾く
+  const taken = await getTakenSlots(input.preferredDate, input.preferredDate);
+  if ((taken[input.preferredDate] ?? []).some((b) => slotsOverlap(b, input.preferredTime))) {
+    return { ok: false, message: trialForm.errors.slotTaken };
   }
 
   // id はここで決める（匿名のキーでは保存した行を読み返せないため）。アプリへの知らせに使う
