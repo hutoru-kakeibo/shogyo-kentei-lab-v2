@@ -637,6 +637,7 @@ export default async function Home() {
                       {o.name}
                     </option>
                   ))}
+                  <option value="career">{lp.close.career}</option>
                   <option value="consult">{lp.close.undecided}</option>
                 </select>
                 <p className={s.formNote}>{lp.close.note}</p>

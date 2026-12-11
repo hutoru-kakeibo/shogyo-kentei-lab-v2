@@ -522,12 +522,14 @@ export const trialForm = {
     商業経済検定: null,
     "推薦・総合型選抜対策": null,
     就職試験対策: null,
+    "進路・キャリア": null,
     日商簿記検定: ["3級", "2級", "まだ決めていない"],
     "実用英検（準2級・準2級プラス・2級）": ["準2級", "準2級プラス", "2級", "まだ決めていない"],
   } as Record<string, readonly string[] | null>,
   /** 級を聞かない検定のときに保存する値（管理画面・通知メールにはこの文字が出る） */
   noGradeLabel: "級なし",
   /** 検定の選択肢に加える項目 */
+  careerSubject: "進路・キャリア",
   undecidedSubject: "まだ決めていない・相談したい",
   /** 希望日時の選択まわり */
   schedule: {

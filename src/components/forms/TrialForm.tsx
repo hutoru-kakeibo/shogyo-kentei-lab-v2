@@ -130,6 +130,7 @@ function StepIndicator({ labels, current }: { labels: string[]; current: number 
 /** 検定の選択肢は「検定を探す」の一覧から生成する */
 const subjectOptions = [
   ...courseSearch.categories.flatMap((category) => category.items.map((item) => item.name)),
+  trialForm.careerSubject,
   trialForm.undecidedSubject,
 ];
 
@@ -143,7 +144,8 @@ const subjectNameBySlug: Record<string, string> = {
       category.items.map((item) => [item.href.replace("/subjects/", ""), item.name]),
     ),
   ),
-  // 新トップページ（/lp）の「まだ決めていない・相談したい」から来たとき
+  // 新トップページ（/lp）の「進路・キャリア」「まだ決めていない・相談したい」から来たとき
+  career: trialForm.careerSubject,
   consult: trialForm.undecidedSubject,
 };
 

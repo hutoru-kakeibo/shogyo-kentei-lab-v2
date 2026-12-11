@@ -188,6 +188,7 @@ export const lp = {
     selectLabel: "対策したい検定",
     required: "必須",
     selectPlaceholder: "選択してください",
+    career: "進路・キャリア",
     undecided: "まだ決めていない・相談したい",
     submitLabel: "無料体験を申し込む",
     note: "次の画面で、学年・連絡先・体験の日時を選べます。",
