@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { courseSearch, faq, flow, teachers, voice as voiceCopy } from "@/lib/content";
+import { coursesContent } from "@/lib/courses-content";
 import { lp } from "@/lib/lp-content";
 import { getVoiceItems } from "@/lib/voice";
 import { LpFaq, ScrollEffects, SnapCarousel, StickyCta, Typewriter } from "@/components/lp/LpClient";
@@ -463,7 +464,7 @@ export default async function Home() {
             )}
           </section>
 
-          {/* 対応検定 */}
+          {/* コース・対応検定 */}
           <section id="service" className={`${s.svc} ${s.gridD}`}>
             <p className={s.eyebrow} data-rv>
               {lp.service.eyebrow}
@@ -474,6 +475,64 @@ export default async function Home() {
             <p className={s.svcLead} data-rv>
               {lp.service.lead}
             </p>
+
+            {/* 安心ポイント */}
+            <ul className={s.svcPills} data-rv>
+              {coursesContent.reassurancePoints.map((pt) => (
+                <li key={pt} className={s.svcPill}>
+                  {pt}
+                </li>
+              ))}
+            </ul>
+
+            {/* ステージ1：進路がまだ決まっていない方へ */}
+            <div className={s.svcGroup}>
+              <h3 className={s.svcGroupTitle} data-rv>
+                {coursesContent.stage1Heading}
+              </h3>
+              <div className={s.svcCourseList}>
+                {coursesContent.activeCourses.map((course) => (
+                  <Link
+                    key={course.id}
+                    href={`/courses#${course.id}`}
+                    className={s.svcCourseCard}
+                    data-rv
+                  >
+                    <div className={s.svcCourseHead}>
+                      <span className={s.svcCourseTag}>{course.tag}</span>
+                      <span className={s.svcCourseArrow}>詳しく見る ›</span>
+                    </div>
+                    <p className={s.svcCourseName}>{course.name}</p>
+                    <p className={s.svcCourseDesc}>{course.shortDesc}</p>
+                  </Link>
+                ))}
+              </div>
+            </div>
+
+            {/* ステージ2：進路が決まっている方へ（開設中） */}
+            <div className={s.svcGroup}>
+              <h3 className={s.svcGroupTitle} data-rv>
+                {coursesContent.stage2Heading}
+              </h3>
+              <ul className={s.svcUpcomingList} data-rv>
+                {coursesContent.upcomingCourses.map((name) => (
+                  <li key={name} className={s.svcUpcomingItem}>
+                    {name}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className={s.svcGuide} data-rv>
+              <p className={s.svcGuideText}>{coursesContent.guideNote}</p>
+              <Link href="/courses" className={s.svcAllLink}>
+                {coursesContent.allCoursesLinkLabel} ›
+              </Link>
+            </div>
+
+            <h3 className={s.svcSubHead} data-rv>
+              {coursesContent.subjectsSubheading}
+            </h3>
             {/* ボタンが1つずつぽんぽんと出てくる */}
             <div className={s.svcChips} data-rv="pop">
               {svcItems.map((item, i) => (

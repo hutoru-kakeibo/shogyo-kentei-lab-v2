@@ -168,8 +168,8 @@ export const lp = {
 
   service: {
     eyebrow: "SERVICE",
-    title: "対応検定",
-    lead: "検定対策から進路相談まで、ぜんぶ商ラボが担当",
+    title: "コース・対応検定",
+    lead: "検定対策から進路設計まで、今のあなたに合う学び方を選べます",
     moreLabel: "etc...",
     moreHref: "/subjects",
   },

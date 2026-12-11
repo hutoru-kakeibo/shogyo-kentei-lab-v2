@@ -1313,7 +1313,7 @@
   border-radius: 14px;
 }
 
-/* ---------- 対応検定 ---------- */
+/* ---------- コース・対応検定 ---------- */
 .svc {
   padding: 56px 20px 52px;
   text-align: center;
@@ -1322,14 +1322,156 @@
   margin-top: 10px;
   font-size: 14px;
   font-weight: 700;
+  line-height: 1.65;
   color: #d6d3d1;
+}
+.svcPills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 18px;
+  padding: 0;
+  list-style: none;
+}
+.svcPill {
+  padding: 5px 11px;
+  font-size: 12px;
+  font-weight: 800;
+  color: #fff;
+  background: rgba(251, 134, 25, 0.16);
+  border: 1px solid rgba(251, 134, 25, 0.55);
+  border-radius: 999px;
+}
+.svcGroup {
+  margin-top: 26px;
+  text-align: left;
+}
+.svcGroupTitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  font-weight: 900;
+  line-height: 1.5;
+  color: #fff;
+}
+.svcGroupTitle::before {
+  content: "";
+  flex-shrink: 0;
+  width: 4px;
+  height: 16px;
+  background: var(--grad);
+  border-radius: 2px;
+}
+.svcCourseList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+}
+.svcCourseCard {
+  display: block;
+  padding: 14px 15px;
+  color: var(--ink);
+  text-decoration: none;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.2);
+  transition: transform 0.15s ease;
+}
+.svcCourseCard:active {
+  transform: translateY(2px);
+}
+.svcCourseHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.svcCourseTag {
+  display: inline-block;
+  padding: 3px 9px;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--orange-2);
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  border-radius: 999px;
+}
+.svcCourseArrow {
+  flex-shrink: 0;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--orange-2);
+}
+.svcCourseName {
+  margin-top: 8px;
+  font-size: 17px;
+  font-weight: 900;
+  line-height: 1.4;
+  color: var(--ink);
+}
+.svcCourseDesc {
+  margin-top: 4px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.65;
+  color: var(--mute);
+}
+.svcUpcomingList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 0;
+  list-style: none;
+}
+.svcUpcomingItem {
+  padding: 11px 14px;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.5;
+  color: #e7e5e4;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px dashed rgba(255, 255, 255, 0.28);
+  border-radius: 10px;
+}
+.svcGuide {
+  margin-top: 20px;
+  padding: 14px 12px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+}
+.svcGuideText {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.65;
+  color: #e7e5e4;
+}
+.svcAllLink {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 13.5px;
+  font-weight: 900;
+  color: var(--orange);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.svcSubHead {
+  margin-top: 32px;
+  padding-top: 24px;
+  font-size: 15px;
+  font-weight: 900;
+  color: #fff;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
 }
 .svcChips {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 10px;
-  margin-top: 24px;
+  margin-top: 16px;
 }
 .svcChip {
   padding: 9px 12px;
@@ -2149,6 +2291,170 @@
 .pageBody {
   padding: 8px 16px 48px;
   background: #fff;
+}
+
+/* コース一覧・詳細ページ（/courses） */
+.coursesTop {
+  padding: 16px 0 8px;
+}
+.coursesPills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  padding: 0;
+  list-style: none;
+}
+.coursesPill {
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--orange-2);
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  border-radius: 999px;
+}
+.coursesToc {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+.coursesTocItem {
+  padding: 7px 12px;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--ink);
+  text-decoration: none;
+  background: var(--card);
+  border: 1.5px solid var(--ink);
+  border-radius: 8px;
+}
+.coursesStageTitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 22px;
+  font-size: 15px;
+  font-weight: 900;
+  line-height: 1.5;
+  color: var(--ink);
+}
+.coursesStageTitle::before {
+  content: "";
+  flex-shrink: 0;
+  width: 4px;
+  height: 18px;
+  background: var(--grad);
+  border-radius: 2px;
+}
+.courseDetailList {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 14px;
+}
+.courseDetailCard {
+  scroll-margin-top: 76px;
+  padding: 18px 16px;
+  background: var(--card);
+  border: 2px solid var(--ink);
+  border-radius: 16px;
+}
+.courseDetailTag {
+  display: inline-block;
+  padding: 3px 10px;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--orange-2);
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  border-radius: 999px;
+}
+.courseDetailName {
+  margin-top: 8px;
+  font-size: 20px;
+  font-weight: 900;
+  line-height: 1.35;
+  color: var(--ink);
+}
+.courseDetailShort {
+  margin-top: 6px;
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.7;
+  color: var(--ink);
+}
+.courseDetailSub {
+  margin-top: 14px;
+  font-size: 12px;
+  font-weight: 900;
+  color: var(--orange-2);
+}
+.courseTargetList {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 6px;
+  padding-left: 18px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.65;
+  color: var(--ink);
+  list-style: disc;
+}
+.courseDetailBody {
+  margin-top: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.75;
+  color: var(--mute);
+}
+.courseSubjectsWrap {
+  margin-top: 14px;
+}
+.courseSubjectsLink {
+  display: inline-block;
+  padding: 9px 14px;
+  font-size: 13px;
+  font-weight: 900;
+  color: #fff;
+  text-decoration: none;
+  background: var(--grad);
+  border-radius: 10px;
+}
+.coursesUpcomingBox {
+  margin-top: 28px;
+  padding: 18px 16px;
+  background: #fff;
+  border: 2px dashed #d6d3d1;
+  border-radius: 16px;
+}
+.coursesUpcomingBox .coursesStageTitle {
+  margin-top: 0;
+}
+.coursesUpcomingList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 0;
+  list-style: none;
+}
+.coursesUpcomingItem {
+  padding: 10px 12px;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--ink);
+  background: var(--card);
+  border-radius: 10px;
+}
+.coursesUpcomingNote {
+  margin-top: 12px;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--mute);
 }
 
 /* 下の階層のページの最後に置く、無料体験への案内カード */
