@@ -27,6 +27,8 @@ export type TrialApplicationInput = {
   website: string;
   /** 知ったきっかけ（任意） */
   heardFrom?: string;
+  /** お友達紹介の紹介者氏名（任意） */
+  referrerName?: string;
   /** ブラウザが覚えていた流入元（初めて来たとき・申し込み前に外から来たとき）。visit-source.ts */
   firstTouch?: VisitSource | null;
   lastTouch?: VisitSource | null;
@@ -174,18 +176,24 @@ export async function submitTrialApplication(
   const heardFrom = (trialForm.heardFrom.options as readonly string[]).includes(input.heardFrom ?? "")
     ? input.heardFrom
     : null;
+  const referrerName = input.referrerName?.trim().slice(0, 100) || null;
   const source = {
     heard_from: heardFrom,
     first_touch: sanitizeVisitSource(input.firstTouch),
     last_touch: sanitizeVisitSource(input.lastTouch),
   };
 
-  let { error } = await supabase.from("trial_applications").insert({ ...row, ...source });
+  let { error } = await supabase
+    .from("trial_applications")
+    .insert({ ...row, ...source, ...(referrerName ? { referrer_name: referrerName } : {}) });
 
-  // 列を足すSQLの実行前は、きっかけ・流入元を外して保存し直す（申し込みそのものを止めないため）
+  // 列を足すSQLの実行前は、きっかけ・流入元・紹介者列を外して保存し直す（紹介者名は message に残して申し込みを止めない）
   if (error && MISSING_COLUMN.includes(error.code)) {
-    console.error("[trial] きっかけ・流入元の列が無いため、外して保存します:", error.message);
-    ({ error } = await supabase.from("trial_applications").insert(row));
+    console.error("[trial] 追加列が無いため、基本列だけで保存します:", error.message);
+    const fallbackRow = referrerName
+      ? { ...row, message: [`[紹介者: ${referrerName}]`, row.message].filter(Boolean).join("\n") }
+      : row;
+    ({ error } = await supabase.from("trial_applications").insert(fallbackRow));
   }
 
   if (error) {

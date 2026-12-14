@@ -27,6 +27,7 @@ function summary(input: TrialApplicationInput) {
     ...(input.school?.trim() ? [`学校名       : ${input.school.trim()}`] : []),
     `メール       : ${input.email}`,
     ...(input.tel ? [`電話番号     : ${input.tel}`] : []),
+    ...(input.referrerName?.trim() ? [`お友達紹介   : ${input.referrerName.trim()}さんの紹介`] : []),
     "相談したいこと:",
     input.message ? input.message : "（未記入）",
   ].join("\n");

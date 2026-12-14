@@ -36,6 +36,8 @@ type Values = {
   message: string;
   /** 知ったきっかけ（任意。無料体験だけ） */
   heardFrom: string;
+  /** お友達紹介の紹介者氏名（任意） */
+  referrerName: string;
   consent: boolean;
   /** ボット対策の隠し項目。人間には見えない */
   website: string;
@@ -53,6 +55,7 @@ const initialValues: Values = {
   preferredTime: "",
   message: "",
   heardFrom: "",
+  referrerName: "",
   consent: false,
   website: "",
 };
@@ -197,7 +200,7 @@ type Props = {
 export function TrialForm({ subjectSlug, doneHref }: Props) {
   const router = useRouter();
   // 検定ページから来たときは、その検定を「受けたい検定」に選んだ状態で始める。
-  // 本人の操作ではないので、入力開始（form_start）には数えない
+  // 本人の操作ではないので、入力開始（trial_form_start）には数えない
   const [values, setValues] = useState<Values>(() => {
     const subject = (subjectSlug && subjectNameBySlug[subjectSlug]) || "";
     return {
@@ -225,7 +228,7 @@ export function TrialForm({ subjectSlug, doneHref }: Props) {
   const update = <K extends keyof Values>(key: K, value: Values[K]) => {
     if (!startedRef.current && key !== "website") {
       startedRef.current = true;
-      trackEvent("form_start", { form_kind: kind, first_field: key });
+      trackEvent("trial_form_start", { form_kind: kind, first_field: key });
     }
     setValues((current) => {
       const next = { ...current, [key]: value };
@@ -582,6 +585,23 @@ export function TrialForm({ subjectSlug, doneHref }: Props) {
                 </option>
               ))}
             </select>
+          </div>
+
+          {/* お友達紹介（任意） */}
+          <div className="rounded-2xl bg-sakura-50/70 p-4 ring-1 ring-sakura-100">
+            <FieldLabel htmlFor="referrerName" label="お友達紹介（紹介してくれた方のお名前・任意）" />
+            <p className="mb-2 text-[12px] leading-relaxed text-ink-muted">
+              在籍中の生徒さんから紹介された場合は、紹介者のお名前をご記入ください（無料体験後、初回有料授業が 1,000円OFF になります）。
+            </p>
+            <input
+              id="referrerName"
+              type="text"
+              maxLength={100}
+              placeholder="例: 商業 太郎"
+              value={values.referrerName}
+              onChange={(event) => update("referrerName", event.target.value)}
+              className={inputClass}
+            />
           </div>
 
           {/* 保護者の同意 */}
