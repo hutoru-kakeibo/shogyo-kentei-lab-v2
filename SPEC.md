@@ -511,6 +511,7 @@ DBの取得に失敗しても、各 `lib` はフォールバック（`content.ts
 
 | 日付 | 変更内容 |
 |---|---|
+| 2026-12-18 | 講師紹介に島尻萌花（講師）を追加（トップページの講師カルーセル・講師一覧 `/teachers` に表示、写真は正方形に切り抜いて `teacher-shimajiri.jpg` として配置） |
 | 2026-12-14 | 無料体験フォーム（ステップ3）にお友達紹介の「紹介してくれた方のお名前（任意）」欄を追加し、`trial_applications.referrer_name` 保存（列追加前は `message` へフォールバック）および通知メール表示に対応（`TrialForm.tsx`・`trial-actions.ts`・`emails.ts`・`supabase/trial_applications_referral.sql`） |
 | 2026-12-11 | GA4拡張計測の `form_start` との二重発火を防ぐため、無料体験フォームの独自入力開始イベント名を `form_start` から `trial_form_start` に変更（`TrialForm.tsx`・7.5章） |
 | 2026-12-11 | トップページの「対策したい検定」および無料体験フォームの選択肢に「進路・キャリア」を追加（級選択なし・トップからの初期選択引き継ぎ対応） |

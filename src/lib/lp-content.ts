@@ -3,8 +3,8 @@
  * 講師・合格者の声・受講の流れ・対応検定は content.ts / Supabase の値をそのまま使い、
  * ここにはこのページだけの文言を置く。
  *
- * ⚠️ 合格率・「よく出る」などの数字は、運営者が実績として示したものだけ書く（約束05の「検定合格率100%」と
- *    大学の合格実績は 2026-11-05 に運営者が指定）。こちらで数字を作らない。
+ * ⚠️ 合格率・「よく出る」などの数字は、運営者が実績として示したものだけ書く（約束05の「検定合格率」は
+ *    2026-12-11に運営者指示で「77%（2026年度受講生9件）」へ更新、大学の合格実績は 2026-11-05 に指定）。こちらで数字を作らない。
  */
 
 export const lp = {
@@ -63,6 +63,7 @@ export const lp = {
       "teacher-2": { tag: "#塾長", en: "Founder", color: "#7b3fe4" },
       "teacher-3": { tag: "#英語顧問", en: "English Advisor", color: "#ec7a6c" },
       "teacher-4": { tag: "#講師", en: "Teacher", color: "#22a24a" },
+      "teacher-7": { tag: "#講師", en: "Teacher", color: "#db2777" },
       "teacher-5": { tag: "#インターン生", en: "Intern", color: "#fb4a19" },
       "teacher-6": { tag: "#インターン生", en: "Intern", color: "#0ea5e9" },
     } as Record<string, { tag: string; en: string; color: string }>,
