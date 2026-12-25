@@ -118,10 +118,32 @@ function PromiseWindow({ kind, no }: { kind: (typeof lp.promises)[number]["windo
         <p className={s.rate}>
           <span className={s.rateLabel}>検定合格率</span>
           <span className={s.rateNum}>
-            77<small>%</small>
+            81<small>%</small>
           </span>
         </p>
-        <p className={s.rateNote}>※2026年度受講生9件の実績</p>
+        <p className={s.rateNote}>※2026年度受講生11件の実績</p>
+        <div className={s.rateRef}>
+          <p className={s.rateRefTitle}>参考：全商検定1級の全国平均（令和7年度）</p>
+          <dl className={s.rateRefList}>
+            <div className={s.rateRefItem}>
+              <dt>簿記1級（会計）</dt>
+              <dd>45.3%</dd>
+            </div>
+            <div className={s.rateRefItem}>
+              <dt>簿記1級（原価計算）</dt>
+              <dd>42.0%</dd>
+            </div>
+            <div className={s.rateRefItem}>
+              <dt>英語検定1級</dt>
+              <dd>8.5%</dd>
+            </div>
+            <div className={s.rateRefItem}>
+              <dt>情報処理1級（プログラミング）</dt>
+              <dd>32.1%</dd>
+            </div>
+          </dl>
+          <p className={s.rateRefSource}>※全国商業高等学校協会 統計資料（2回合計）より算出</p>
+        </div>
         <p className={s.uniLabel}>大学の合格実績</p>
         <div className={s.unis}>
           {["関西大学", "文教大学", "広島修道大学", "専修大学"].map((u) => (

@@ -1116,6 +1116,55 @@
   font-size: 10px;
   color: var(--mute);
 }
+.rateRef {
+  max-width: 280px;
+  margin: 10px auto 0;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(28, 25, 23, 0.12);
+}
+.rateRefTitle {
+  text-align: center;
+  font-size: 10px;
+  font-weight: 900;
+  color: var(--ink);
+}
+.rateRefList {
+  display: grid;
+  gap: 3px;
+  margin: 6px 0 0;
+}
+.rateRefItem {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 10px;
+  line-height: 1.4;
+  color: var(--mute);
+  border-bottom: 1px dashed rgba(28, 25, 23, 0.1);
+  padding-bottom: 2px;
+}
+.rateRefItem:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+.rateRefItem dd {
+  margin: 0;
+  font-family: var(--f-en);
+  font-size: 11px;
+  font-weight: 900;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.rateRefSource {
+  margin-top: 5px;
+  text-align: center;
+  font-size: 8.5px;
+  line-height: 1.3;
+  color: var(--mute);
+}
 .uniLabel {
   margin-top: 10px;
   text-align: center;
